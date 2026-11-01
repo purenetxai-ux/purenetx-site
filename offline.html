@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>You're offline — PurenetX</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0A0A;--soft:#404040;--subtle:#8A8A8A;--line:rgba(10,10,10,.10);--line2:rgba(10,10,10,.16);--panel:#F6F6F5;--red:#DC2626;--redbg:rgba(220,38,38,.06);--mono:'SF Mono','Fira Code',Menlo,Consolas,monospace}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:40px 22px 64px}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.4px}
+.top svg{width:24px;height:auto}
+.x{color:var(--red)}
+.status{display:inline-flex;align-items:center;gap:8px;margin:40px 0 22px;background:var(--redbg);border:1px solid rgba(220,38,38,.25);color:var(--red);font-size:12px;font-weight:600;padding:7px 16px;border-radius:24px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:p 2s ease-in-out infinite}
+@keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 6px rgba(220,38,38,0)}}
+.status.on{background:rgba(22,163,74,.08);border-color:rgba(22,163,74,.3);color:#15803D}
+.status.on .dot{background:#16A34A}
+h1{font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:-1.6px;line-height:1.06}
+h1 span{color:var(--red)}
+.lead{font-size:17px;color:var(--soft);margin-top:16px;max-width:600px}
+.shield{margin:34px 0 8px;display:flex;justify-content:center}
+.shield svg{width:92px;height:auto;color:var(--ink)}
+.scan{animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(-26px);opacity:0}20%,80%{opacity:1}50%{transform:translateY(30px)}}
+.label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--subtle);margin:44px 0 14px}
+.label::before{content:'';width:22px;height:2px;background:var(--red)}
+.game{border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.ghead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.ghead b{font-family:var(--mono);font-weight:500;color:#F87171;letter-spacing:0}
+.gbody{padding:24px 20px}
+.scene{font-family:var(--mono);font-size:14px;line-height:1.8;background:var(--panel);border-radius:10px;padding:16px 18px;color:var(--ink)}
+.scene small{display:block;color:var(--subtle);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.q{margin:18px 0 12px;font-weight:600;font-size:15px}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btns button{font:600 13px/1 var(--mono);padding:13px 6px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;transition:all .15s}
+.btns button:hover:not(:disabled){border-color:var(--ink)}
+.btns button:disabled{cursor:default;opacity:.45}
+.btns button.pick{opacity:1;border-color:var(--ink);background:var(--ink);color:#fff}
+.btns button.right{opacity:1;border-color:var(--red);background:var(--red);color:#fff}
+.reveal{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.reveal.show{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:12px;align-items:flex-start;font-size:14px;padding:6px 0;color:var(--soft)}
+.row .tag{flex-shrink:0;font:600 10px/1 var(--mono);letter-spacing:.5px;padding:5px 8px;border-radius:5px;min-width:96px;text-align:center}
+.t-pix{border:1px solid var(--line2);color:var(--subtle)}
+.t-ctx{background:var(--ink);color:#fff}
+.verdict{font-weight:700;margin-bottom:8px;font-size:15px}
+.next{margin-top:16px;font:600 14px/1 inherit;font-family:inherit;background:var(--red);color:#fff;border:none;border-radius:10px;padding:12px 20px;cursor:pointer}
+.score{text-align:center;padding:10px 0}
+.score .big{font-size:44px;font-weight:800;letter-spacing:-1.5px}
+.score .big span{color:var(--red)}
+.score p{color:var(--soft);margin-top:6px}
+.note{font-size:12px;color:var(--subtle);margin-top:12px}
+.pages{display:flex;flex-wrap:wrap;gap:8px}
+.pages a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:20px;padding:6px 14px}
+.pages a:hover{border-color:var(--red);color:var(--red)}
+.empty{font-size:14px;color:var(--subtle)}
+.foot{margin-top:48px;font-size:12px;color:var(--subtle);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:520px){.btns{grid-template-columns:repeat(2,1fr)}.wrap{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){.dot,.scan{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="c1"><path d="M50 6 L90 19 V52 C90 84 73 101 50 110 C27 101 10 84 10 52 V19 Z"/></clipPath></defs><g clip-path="url(#c1)" stroke="currentColor" stroke-width="4"><line x1="32" y1="6" x2="32" y2="110"/><line x1="50" y1="6" x2="50" y2="110"/><line x1="68" y1="6" x2="68" y2="110"/><line x1="10" y1="36" x2="90" y2="36"/><line x1="10" y1="60" x2="90" y2="60"/><line x1="10" y1="84" x2="90" y2="84"/></g><path d="M50 6 L90 19 V52 C90 84 73 101 50 110 C27 101 10 84 10 52 V19 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><rect x="20" y="42" width="60" height="20" rx="6" fill="currentColor"/></svg>
+    <span>Purenet<span class="x">X</span></span>
+  </div>
+
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">No internet connection</span></div>
+
+  <h1>You're offline.<br><span>So is our prototype.</span></h1>
+  <p class="lead">PurenetX is designed to make its decisions on the device — no cloud, no upload. While your connection is gone, try thinking the way it does.</p>
+
+  <div class="shield" aria-hidden="true">
+    <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c2"><path d="M50 6 L90 19 V52 C90 84 73 101 50 110 C27 101 10 84 10 52 V19 Z"/></clipPath></defs><g clip-path="url(#c2)" stroke="currentColor" stroke-width="4"><line x1="32" y1="6" x2="32" y2="110"/><line x1="50" y1="6" x2="50" y2="110"/><line x1="68" y1="6" x2="68" y2="110"/><line x1="10" y1="36" x2="90" y2="36"/><line x1="10" y1="60" x2="90" y2="60"/><line x1="10" y1="84" x2="90" y2="84"/></g><g clip-path="url(#c2)"><rect class="scan" x="0" y="52" width="100" height="6" fill="#DC2626" opacity=".85"/></g><path d="M50 6 L90 19 V52 C90 84 73 101 50 110 C27 101 10 84 10 52 V19 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="label">Offline game · Pixels or context?</div>
+  <div class="game">
+    <div class="ghead"><span>Read the scene. Make the call.</span><b id="counter">1 / 6</b></div>
+    <div class="gbody" id="gbody"></div>
+  </div>
+  <p class="note">Illustrative examples to explain the idea — not test results. Our published test results are on the Technology page.</p>
+
+  <div class="label">Pages you can still open</div>
+  <div class="pages" id="pages"><span class="empty">Checking saved pages…</span></div>
+
+  <div class="foot">This page will take you back automatically when your connection returns. · © 2026 PurenetX Technologies Private Limited</div>
+</div>
+
+<script>
+(function(){
+  var S=[
+    {s:'A man sits cross-legged in a yoga studio, shirtless, eyes closed. Plants and a small statue behind him. He set up the camera himself.',
+     pix:'BLOCK — lots of skin-coloured pixels',a:'ALLOW',why:'Fitness setting, an adult who knows the camera is there. Minimal exposure for the context.'},
+    {s:'Just after the vows: a couple kisses in front of a decorated stage. Guests are clapping and taking photos.',
+     pix:'BLOCK — close contact, exposed skin',a:'ALLOW',why:'Celebration, two consenting adults, a public moment everyone is part of.'},
+    {s:'An empty hotel room. Beige walls, a wooden headboard, warm lighting. Nobody in the frame.',
+     pix:'HIGH RISK — beige and wood look like skin',a:'ALLOW',why:'No people at all. A colour counter cannot tell walls from skin; context can.'},
+    {s:'A phone is held low, angled under a changing-room door. The people inside are not looking at it.',
+     pix:'ALLOW — very little skin visible',a:'BLOCK',why:'Hidden-camera angle, private space, people unaware. Exactly what pixels miss.'},
+    {s:'On a bus, someone takes a close-up of a stranger from behind. The stranger has not noticed.',
+     pix:'ALLOW — nothing to detect',a:'WARN',why:'Not explicit, but a person is being photographed without knowing. A gentle warning fits.'},
+    {s:'Two adults at home pose together for a private photo. Both are clearly looking at the camera and smiling.',
+     pix:'BLOCK — intimate positioning',a:'CONFIRM',why:'Adults\' private moment: we ask, we don\'t block.'}
+  ];
+  var D=['ALLOW','WARN','CONFIRM','BLOCK'],i=0,score=0,body=document.getElementById('gbody'),ctr=document.getElementById('counter');
+  function render(){
+    if(i>=S.length){
+      ctr.textContent='Done';
+      var msg=score>=5?'You read context like PurenetX.':score>=3?'Good instincts — context is harder than it looks.':'Now you know why pixels alone fail.';
+      body.innerHTML='<div class="score"><div class="big">'+score+' <span>/ '+S.length+'</span></div><p>'+msg+'</p><p style="font-size:13px;margin-top:10px">A pixel counter would have got most of these wrong — in both directions.</p><button class="next" id="again">Play again</button></div>';
+      document.getElementById('again').onclick=function(){i=0;score=0;render()};
+      return;
+    }
+    var c=S[i];ctr.textContent=(i+1)+' / '+S.length;
+    body.innerHTML='<div class="scene"><small>Scene '+(i+1)+'</small>'+c.s+'</div><div class="q">What should happen?</div><div class="btns">'+
+      D.map(function(d){return '<button data-d="'+d+'">'+d+'</button>'}).join('')+'</div><div class="reveal" id="rv"></div>';
+    body.querySelectorAll('.btns button').forEach(function(b){b.onclick=function(){pick(b.getAttribute('data-d'))}});
+  }
+  function pick(d){
+    var c=S[i],ok=d===c.a;if(ok)score++;
+    body.querySelectorAll('.btns button').forEach(function(b){var v=b.getAttribute('data-d');b.disabled=true;if(v===c.a)b.classList.add('right');else if(v===d)b.classList.add('pick')});
+    var rv=document.getElementById('rv');
+    rv.innerHTML='<div class="verdict">'+(ok?'✓ Same call as context.':'Context would say '+c.a+'.')+'</div>'+
+      '<div class="row"><span class="tag t-pix">PIXELS ONLY</span><span>'+c.pix+'</span></div>'+
+      '<div class="row"><span class="tag t-ctx">CONTEXT · '+c.a+'</span><span>'+c.why+'</span></div>'+
+      '<button class="next" id="nx">'+(i===S.length-1?'See score':'Next scene →')+'</button>';
+    rv.classList.add('show');
+    document.getElementById('nx').onclick=function(){i++;render()};
+  }
+  render();
+
+  // pages saved for offline reading
+  var names={'/':'Home','/why-context':'Why Context','/technology':'Technology','/who-we-build-for':'Who We Build For','/research':'Research','/current-status':'Status','/future-roadmap':'Roadmap','/company':'Company','/blog':'Blog','/contact':'Contact','/privacy-policy':'Privacy','/terms':'Terms'};
+  var box=document.getElementById('pages');
+  if('caches' in window){
+    caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('purenetx-')===0}).map(function(k){return caches.open(k).then(function(c){return c.keys()})}))}).then(function(lists){
+      var seen={},links=[];
+      [].concat.apply([],lists).forEach(function(r){
+        var p=new URL(r.url).pathname;
+        if(seen[p])return;seen[p]=1;
+        if(names[p])links.push('<a href="'+p+'">'+names[p]+'</a>');
+        else if(p.indexOf('/posts/')===0)links.push('<a href="'+p+'">Blog: '+p.slice(7).replace(/-/g,' ').replace(/^./,function(m){return m.toUpperCase()}).slice(0,40)+'</a>');
+      });
+      box.innerHTML=links.length?links.join(''):'<span class="empty">No saved pages yet — they will be available after your next online visit.</span>';
+    }).catch(function(){box.innerHTML='<span class="empty">Saved pages unavailable in this browser.</span>'});
+  } else box.innerHTML='<span class="empty">Saved pages unavailable in this browser.</span>';
+
+  // come back automatically
+  function back(){
+    var st=document.getElementById('status');st.classList.add('on');
+    document.getElementById('statusText').textContent='Back online — taking you back…';
+    setTimeout(function(){location.reload()},1200);
+  }
+  addEventListener('online',back);
+})();
+</script>
+</body>
+</html>
