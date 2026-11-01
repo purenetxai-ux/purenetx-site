@@ -51,10 +51,25 @@
     });
   }
 
-  // Offline support: save pages for offline reading + branded offline page
+  // Offline experience: if the network drops, show the PurenetX offline page
   if ('serviceWorker' in navigator) {
     addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  if (location.pathname !== '/offline') {
+    var bar;
+    addEventListener('offline', function () {
+      if (bar) return;
+      bar = document.createElement('a');
+      bar.href = '/offline';
+      bar.setAttribute('role', 'status');
+      bar.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#DC2626;display:inline-block;margin-right:10px;vertical-align:middle"></span>You\'re offline. Play <b style="color:#F87171;margin:0 4px">Pixels or context?</b> while you wait →';
+      bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2000;background:#0A0A0A;color:#fff;font:600 14px/1.4 Inter,-apple-system,sans-serif;padding:13px 20px;border-radius:12px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center';
+      document.body.appendChild(bar);
+    });
+    addEventListener('online', function () {
+      if (bar) { bar.remove(); bar = null; }
     });
   }
 })();

@@ -88,9 +88,6 @@ h1 span{color:var(--red)}
   </div>
   <p class="note">Illustrative examples to explain the idea — not test results. Our published test results are on the Technology page.</p>
 
-  <div class="label">Pages you can still open</div>
-  <div class="pages" id="pages"><span class="empty">Checking saved pages…</span></div>
-
   <div class="foot">This page will take you back automatically when your connection returns. · © 2026 PurenetX Technologies Private Limited</div>
 </div>
 
@@ -136,22 +133,6 @@ h1 span{color:var(--red)}
     document.getElementById('nx').onclick=function(){i++;render()};
   }
   render();
-
-  // pages saved for offline reading
-  var names={'/':'Home','/why-context':'Why Context','/technology':'Technology','/who-we-build-for':'Who We Build For','/research':'Research','/current-status':'Status','/future-roadmap':'Roadmap','/company':'Company','/blog':'Blog','/contact':'Contact','/privacy-policy':'Privacy','/terms':'Terms'};
-  var box=document.getElementById('pages');
-  if('caches' in window){
-    caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('purenetx-')===0}).map(function(k){return caches.open(k).then(function(c){return c.keys()})}))}).then(function(lists){
-      var seen={},links=[];
-      [].concat.apply([],lists).forEach(function(r){
-        var p=new URL(r.url).pathname;
-        if(seen[p])return;seen[p]=1;
-        if(names[p])links.push('<a href="'+p+'">'+names[p]+'</a>');
-        else if(p.indexOf('/posts/')===0)links.push('<a href="'+p+'">Blog: '+p.slice(7).replace(/-/g,' ').replace(/^./,function(m){return m.toUpperCase()}).slice(0,40)+'</a>');
-      });
-      box.innerHTML=links.length?links.join(''):'<span class="empty">No saved pages yet — they will be available after your next online visit.</span>';
-    }).catch(function(){box.innerHTML='<span class="empty">Saved pages unavailable in this browser.</span>'});
-  } else box.innerHTML='<span class="empty">Saved pages unavailable in this browser.</span>';
 
   // come back automatically
   function back(){
