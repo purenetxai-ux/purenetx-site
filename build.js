@@ -42,6 +42,7 @@ function pageHtml(p) {
 <meta name="twitter:description" content="${esc(p.description)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <style>
 .cat-chip{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--red);border:1px solid rgba(220,38,38,0.35);border-radius:20px;padding:4px 12px;margin-bottom:14px}
@@ -81,6 +82,7 @@ ${JSON.stringify({
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav id="nav">
   <div class="nav-inner">
@@ -113,7 +115,7 @@ ${JSON.stringify({
   <a href="/contact.html" class="btn btn-red">Request Demo</a>
 </div>
 
-<div class="page">
+<main class="page" id="main">
 
 <header class="page-header">
   <div class="container">
@@ -136,7 +138,7 @@ ${bodyHtml}
   </div>
 </section>
 
-</div>
+</main>
 
 <footer>
   <div class="footer-inner">
@@ -148,7 +150,7 @@ ${bodyHtml}
         <a href="https://linkedin.com/company/purenetx" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:purenetx.ai@gmail.com">Email</a>
       </div>
-      <div class="footer-legal">© 2026 PurenetX Technologies Private Limited. All rights reserved. · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
+      <div class="footer-legal">© 2026 PureNetX Technologies Private Limited. All rights reserved. · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
       <div class="footer-legal" style="margin-top:6px">This website uses no cookies, no analytics and no trackers.</div>
     </div>
     <div class="footer-links">

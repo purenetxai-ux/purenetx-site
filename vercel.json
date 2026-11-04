@@ -22,6 +22,14 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'sha256-XOg/xupx+h+arlNtKPj4si8SveMuFqTsEqF8i/jFuGQ=' 'sha256-z3PqhMPZUy9gPvSNmEkpzKes/gQRD7sbYwi6JwlnLiQ=' 'sha256-pprziHTMwxNWN++Df8N/V2Ecly6HhMvglUPKXBYI8Uk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
         }
       ]
     },

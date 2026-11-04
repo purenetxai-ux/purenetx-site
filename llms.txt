@@ -1,0 +1,38 @@
+# PurenetX
+
+> PurenetX is an early-stage Indian startup building on-device context intelligence for camera and vision systems: software that reads the situation in an image and decides whether it is safe, explaining why, without uploading the image.
+
+## Company
+- Brand: PurenetX (capital P, small n, capital X); legal name: PureNetX Technologies Private Limited
+- Legal entity: PureNetX Technologies Private Limited, incorporated 9 July 2026, Theni, Tamil Nadu, India
+- DPIIT-recognised startup (Startup India), certificate DIPP287982
+- Founder & CEO: Kaushik A.
+- Website: https://www.purenetx.com
+- Contact: purenetx.ai@gmail.com
+- Often misspelled as: PureNext, Purenet X
+
+## What it does
+- Looks at an image and describes the situation across six dimensions: Scene, Activity, Relationship, Intent & Consent, Vulnerability, Risk Signals
+- Makes one of four decisions, each with a short reason: Allow, Warn, Confirm, Block
+- Designed to run on the device: images do not need to leave the device
+- Aims to reduce wrong blocks of legitimate photos (gym, medical, celebration) and catch harmful situations that pixel-based skin detection misses
+
+## Stage (November 2026)
+- Early prototype working on a laptop, fully offline
+- Bootstrapped; planning a seed raise in 2027
+- No customers or partners yet; recruiting design partners and research partners
+- Context Knowledge Base: 50 text-described scenarios, each annotated with 13 fields
+
+## Test results
+- Unseen test, 31 Oct 2026: 105 photos never used in development, labels written first, engine frozen, one run. 88 of 105 correct. 49 of 55 safe photos left alone (6 false alarms); 26 of 35 harmful photos flagged (9 missed).
+- Known weakness: judging whether people behind windows know they are being seen.
+- Child-safety rules tested only on policy and text cases, never on real child images.
+- Earlier false-alarm test (safe photos only, earlier prototype version): on 63 everyday photos, a skin-colour approach wrongly flagged 27; the context engine flagged none.
+- Speed: about 67 seconds per photo on a laptop (Apple M4); target under 2 seconds on phones.
+
+## Key pages
+- [Technology](https://www.purenetx.com/technology): how it works and what has been measured
+- [Status](https://www.purenetx.com/current-status): what is built and what is not
+- [Research](https://www.purenetx.com/research): taxonomy, knowledge base, fairness and limitations
+- [Roadmap](https://www.purenetx.com/future-roadmap): planned work; dates are targets, not commitments
+- [Blog](https://www.purenetx.com/blog)
