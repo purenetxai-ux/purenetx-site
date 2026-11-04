@@ -72,4 +72,18 @@
       if (bar) { bar.remove(); bar = null; }
     });
   }
+
+  // Message for developers in the browser console (once per page load)
+  if (!window.__pxConsole) {
+    window.__pxConsole = true;
+    try {
+      console.log(
+        '%cPurenet%cX%c\n\nYou look under the hood. So do we.\nPurenetX is building on-device context intelligence.\nInterested in on-device ML? We\'ll be hiring our first ML engineer: purenetx.ai@gmail.com',
+        'font:800 20px Inter,-apple-system,sans-serif;color:#0A0A0A',
+        'font:800 20px Inter,-apple-system,sans-serif;color:#DC2626',
+        'font:13px/1.6 Inter,-apple-system,sans-serif;color:#404040'
+      );
+    } catch (e) {}
+  }
+
 })();
