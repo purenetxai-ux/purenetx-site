@@ -1,0 +1,4 @@
+Contact: mailto:purenetx.ai@gmail.com
+Expires: 2027-11-04T00:00:00.000Z
+Preferred-Languages: en, ta
+Canonical: https://www.purenetx.com/.well-known/security.txt
