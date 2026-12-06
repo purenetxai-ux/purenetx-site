@@ -10,6 +10,7 @@
 - Website: https://www.purenetx.com
 - Contact: purenetx.ai@gmail.com
 - Often misspelled as: PureNext, Purenet X
+- PurenetX's technology is patent pending in India; technical details are confidential. Contact purenetx.ai@gmail.com.
 
 ## What it does
 - Looks at an image and describes the situation across six dimensions: Scene, Activity, Relationship, Intent & Consent, Vulnerability, Risk Signals
@@ -17,7 +18,7 @@
 - Designed to run on the device: images do not need to leave the device
 - Aims to reduce wrong blocks of legitimate photos (gym, medical, celebration) and catch harmful situations that pixel-based skin detection misses
 
-## Stage (November 2026)
+## Stage (December 2026)
 - Early prototype working on a laptop, fully offline
 - Bootstrapped; planning a seed raise in 2027
 - No customers or partners yet; recruiting design partners and research partners
