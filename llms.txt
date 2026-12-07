@@ -13,7 +13,7 @@
 - PurenetX's technology is patent pending in India; technical details are confidential. Contact purenetx.ai@gmail.com.
 
 ## What it does
-- Looks at an image and describes the situation across six dimensions: Scene, Activity, Relationship, Intent & Consent, Vulnerability, Risk Signals
+- Looks at an image and describes the situation across six dimensions today: Scene, Activity, Relationship, Intent & Consent, Vulnerability, Risk Signals; a 7th, Consent Memory, in early prototype
 - Makes one of four decisions, each with a short reason: Allow, Warn, Confirm, Block
 - Designed to run on the device: images do not need to leave the device
 - Aims to reduce wrong blocks of legitimate photos (gym, medical, celebration) and catch harmful situations that pixel-based skin detection misses
@@ -23,6 +23,7 @@
 - Bootstrapped; planning a seed raise in 2027
 - No customers or partners yet; recruiting design partners and research partners
 - Context Knowledge Base: 50 text-described scenarios, each annotated with 13 fields
+- Consent Memory (7th dimension): designed so that the choices of the people in a photo stay with it across copies, screenshots and re-shares. Early prototype, tested offline on a laptop with a small set of photos; not yet on phones. Patent pending (India); technical details are confidential.
 
 ## Test results
 - Unseen test, 31 Oct 2026: 105 photos never used in development, labels written first, engine frozen, one run. 88 of 105 correct. 49 of 55 safe photos left alone (6 false alarms); 26 of 35 harmful photos flagged (9 missed).
