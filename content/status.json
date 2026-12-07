@@ -37,7 +37,7 @@
         {
           "state": "done",
           "title": "Context Intelligence Framework",
-          "desc": "Framework designed — six dimensions, built on 50-scenario research"
+          "desc": "Framework designed — six dimensions today; a 7th, Consent Memory, in early prototype. Built on 50-scenario research"
         },
         {
           "state": "done",
@@ -58,6 +58,11 @@
           "state": "next",
           "title": "On-Device Model",
           "desc": "Now: early on-device prototype working (image → context → explained decision). First unseen test complete (31 Oct 2026); more testing in progress. Model training on partner data begins after our first funding round (target 2027)."
+        },
+        {
+          "state": "next",
+          "title": "Consent Memory (7th dimension)",
+          "desc": "Early prototype: tested offline on a laptop with a small set of photos. Not yet on phones. Patent pending (India)."
         },
         {
           "state": "next",
