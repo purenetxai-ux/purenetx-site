@@ -370,3 +370,15 @@ footer.tight{margin-top:0}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .15s}
 .skip-link:focus{top:12px;outline:2px solid var(--red);outline-offset:2px}
 main.page{display:block}
+
+/* Patent pending badge — our own design (no government or IP Office emblems) */
+.footer-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
+.footer-badges .dpiit-badge{margin-bottom:0}
+.patent-badge{display:inline-block;max-width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.4px;color:var(--ink-soft);background:#fff;border:1px solid var(--line-2);border-radius:20px;padding:5px 12px;line-height:1.5}
+.patent-badge b{color:var(--ink);font-weight:600}
+.patent-badge .pb-icon{width:13px;height:13px;vertical-align:-2px;margin-right:6px;color:var(--red)}
+.patent-badge.is-dark{background:rgba(255,255,255,0.04);color:#D4D4D4;border-color:rgba(255,255,255,0.18)}
+.patent-badge.is-dark b{color:#fff}
+.patent-badge.is-dark .pb-icon{color:#F87171}
+.hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:30px}
+.hero-badges .hero-notice{margin-bottom:0}
