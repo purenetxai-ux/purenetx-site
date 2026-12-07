@@ -23,7 +23,7 @@
 - Bootstrapped; planning a seed raise in 2027
 - No customers or partners yet; recruiting design partners and research partners
 - Context Knowledge Base: 50 text-described scenarios, each annotated with 13 fields
-- Consent Memory (7th dimension): designed so that the choices of the people in a photo stay with it across copies, screenshots and re-shares. Early prototype, tested offline on a laptop with a small set of photos; not yet on phones. Patent pending (India); technical details are confidential.
+- Consent Memory (7th dimension, early prototype, not yet working end to end): aims to keep the choices of the people in a photo attached to it across copies, screenshots and re-shares. Tested offline on a laptop with a small set of photos; not yet on phones. Patent pending (India); technical details are confidential.
 
 ## Test results
 - Unseen test, 31 Oct 2026: 105 photos never used in development, labels written first, engine frozen, one run. 88 of 105 correct. 49 of 55 safe photos left alone (6 false alarms); 26 of 35 harmful photos flagged (9 missed).
